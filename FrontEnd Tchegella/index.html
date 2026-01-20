@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TchegFlix - ფილმების საიტი</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- ჰედერი და ნავიგაცია -->
+    <header class="hdr" id="mainHeader">
+        <nav class="nav">
+            <a href="#search" class="logo">TchegFlix</a>
+            
+<!-- ბურგერ მენიუს ღილაკი -->
+            <button class="burger" id="burgerBtn" aria-label="მენიუ">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+            
+<!-- ნავიგაციის ლინკები -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#search"><b>ძიება</b></a></li>
+                <li><a href="#movies"><b>ფილმები</b></a></li>
+                <li><a href="#footer"><b>გვერდის შესახებ</b></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+<!-- საძიებო სექცია -->
+        <section class="srch" id="search">
+            <div class="srch-box">
+                <h1 class="srch-title">მოძებნე შენი საყვარელი ფილმი</h1>
+                <form class="srch-form" id="searchForm">
+                    <input 
+                        type="text" 
+                        class="srch-input" 
+                        id="searchInput" 
+                        placeholder="ჩაწერე ფილმის სახელი..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="srch-btn">ძიება</button>
+                </form>
+            </div>
+        </section>
+
+<!-- ფილმების სექცია -->
+        <section class="films" id="movies">
+            <h2 class="films-title">პოპულარული ფილმები</h2>
+            <div class="films-grid" id="moviesGrid">
+<!-- ფილმები ჩაიტვირთება JS-ით -->
+            </div>
+            <div class="loader" id="loader">
+                <div class="loader-spin"></div>
+            </div>
+        </section>
+    </main>
+
+<!-- ფუტერი -->
+    <footer class="ftr" id="footer">
+        <div class="ftr-content">
+            <div class="ftr-brand">
+                <h3 class="ftr-logo">TchegFlix</h3>
+                <p class="ftr-desc">TchegFlix — კავშირი ფილმებთან რომლებიც გიყვარს</p>
+            </div>
+            <div class="ftr-links">
+                <h4>ნავიგაცია</h4>
+                <ul>
+                    <li><a href="#search">ძიება</a></li>
+                    <li><a href="#movies">ფილმები</a></li>
+                </ul>
+            </div>
+            <div class="ftr-info">
+                <h4>ინფორმაცია</h4>
+                <p>გაკეთებულია TMDB API-ით</p>
+                <p>უნივერსიტეტის პროექტი</p>
+            </div>
+        </div>
+        <div class="ftr-bottom">
+            <p>&copy; 2026 TchegFlix. ყველა უფლება დაცულია.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

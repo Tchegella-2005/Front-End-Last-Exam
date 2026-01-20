@@ -1,0 +1,454 @@
+/* ფერების ცვლადები */
+:root {
+    --clr-bg: #0d0d0d;
+    --clr-card: #1a1a1a;
+    --clr-accent: #e50914;
+    --clr-accent-hover: #ff1a1a;
+    --clr-text: #ffffff;
+    --clr-text-dim: #b3b3b3;
+    --clr-border: #333333;
+    --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.4);
+    --radius: 8px;
+    --transition: 0.3s ease;
+}
+
+/* საბაზისო სტილები */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--clr-text);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--clr-accent);
+}
+
+ul {
+    list-style: none;
+}
+
+/* ჰედერი */
+.hdr {
+    background-color: var(--clr-card);
+    padding: 1rem 2rem;
+    position: relative;
+    z-index: 100;
+    transition: all var(--transition);
+}
+
+.hdr.fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: var(--shadow-card);
+}
+
+.nav {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--clr-accent);
+}
+
+.logo:hover {
+    color: var(--clr-accent-hover);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 1rem;
+    padding: 0.5rem;
+}
+
+/* ბურგერ მენიუ */
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.burger-line {
+    width: 25px;
+    height: 3px;
+    background-color: var(--clr-text);
+    transition: all var(--transition);
+}
+
+.burger.active .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.burger.active .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* საძიებო სექცია */
+.srch {
+    min-height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--clr-card) 0%, var(--clr-bg) 100%);
+}
+
+.srch-box {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+.srch-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    animation: fadeSlide 0.8s ease-out;
+}
+
+/* @keyframes ანიმაცია */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.srch-form {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.srch-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--clr-border);
+    border-radius: var(--radius);
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    font-size: 1rem;
+    transition: border-color var(--transition);
+}
+
+.srch-input:focus {
+    outline: none;
+    border-color: var(--clr-accent);
+}
+
+.srch-input::placeholder {
+    color: var(--clr-text-dim);
+}
+
+.srch-btn {
+    padding: 1rem 2rem;
+    background-color: var(--clr-accent);
+    color: var(--clr-text);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.srch-btn:hover {
+    background-color: var(--clr-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+}
+
+/* ფილმების სექცია */
+.films {    
+    padding: 4rem 2rem;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.films-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 3rem;
+    color: var(--clr-text);
+}
+
+.films-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+/* ფილმის ბარათი */
+.film-card {
+    background-color: var(--clr-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+}
+
+.film-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card);
+}
+
+.film-poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+}
+
+.film-info {
+    padding: 1rem;
+}
+
+.film-name {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--clr-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.film-year {
+    font-size: 0.85rem;
+    color: var(--clr-text-dim);
+}
+
+.film-rating {
+    display: inline-block;
+    background-color: var(--clr-accent);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+/* ლოადერი */
+.loader {
+    display: none;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.loader.show {
+    display: flex;
+}
+
+.loader-spin {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--clr-border);
+    border-top-color: var(--clr-accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* შეტყობინება */
+.msg {
+    text-align: center;
+    padding: 2rem;
+    color: var(--clr-text-dim);
+    font-size: 1.1rem;
+}
+
+/* ფუტერი */
+.ftr {
+    background-color: var(--clr-card);
+    padding: 3rem 2rem 1rem;
+    margin-top: 4rem;
+}
+
+.ftr-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.ftr-logo {
+    color: var(--clr-accent);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ftr-desc {
+    color: var(--clr-text-dim);
+    font-size: 0.9rem;
+}
+
+.ftr-links h4,
+.ftr-info h4 {
+    margin-bottom: 1rem;
+    color: var(--clr-text);
+}
+
+.ftr-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ftr-links a {
+    color: var(--clr-text-dim);
+    font-size: 0.9rem;
+}
+
+.ftr-links a:hover {
+    color: var(--clr-accent);
+}
+
+.ftr-info p {
+    color: var(--clr-text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.ftr-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--clr-border);
+    color: var(--clr-text-dim);
+    font-size: 0.85rem;
+}
+
+/* დესკტოპი 1440px */
+@media (min-width: 1440px) {
+    .films-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .srch-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* მობილური 420px */
+@media (max-width: 420px) {
+    .hdr {
+        padding: 1rem;
+    }
+    
+    .burger {
+        display: flex;
+    }
+    
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background-color: var(--clr-card);
+        padding: 1rem;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition);
+    }
+    
+    .nav-links.open {
+        max-height: 200px;
+    }
+    
+    .nav-links li {
+        text-align: center;
+        padding: 0.8rem;
+        border-bottom: 1px solid var(--clr-border);
+    }
+    
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+    
+    .srch {
+        padding: 2rem 1rem;
+        min-height: 30vh;
+    }
+    
+    .srch-title {
+        font-size: 1.4rem;
+    }
+    
+    .srch-form {
+        flex-direction: column;
+    }
+    
+    .srch-input {
+        min-width: 100%;
+    }
+    
+    .srch-btn {
+        width: 100%;
+    }
+    
+    .films {
+        padding: 2rem 1rem;
+    }
+    
+    .films-title {
+        font-size: 1.4rem;
+    }
+    
+    .films-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .film-name {
+        font-size: 0.9rem;
+    }
+    
+    .ftr-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
